@@ -1,58 +1,159 @@
 <!doctype html>
 <html lang="fr">
-<head> 
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6611423599626168"
-     crossorigin="anonymous"></script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Découvre des jeux gratuits et amusants sur Arcade Kreyol.">
-  <title>Arcade Kreyol — Jeux gratuits</title>
-  <link rel="stylesheet" href="style.css">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Arcade Kreyol : 10 mini-jeux gratuits jouables sur téléphone et ordinateur.">
+<meta name="theme-color" content="#11152d">
+<title>Arcade Kreyol — 10 jeux gratuits</title>
+<style>
+:root{--bg:#0b1024;--panel:#171d3b;--panel2:#20294c;--text:#f7f8ff;--muted:#b9c2df;--purple:#7957ff;--mint:#50e0c0;--line:#344064;--gold:#ffd166}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#30316c 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:#10152bf2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff1c;padding:14px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:1.2rem;font-weight:950;text-decoration:none}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:700}
+main{max-width:1120px;margin:auto;padding:0 18px}
+.hero{text-align:center;padding:65px 10px 44px}
+.eyebrow{color:var(--mint);font-weight:900;letter-spacing:3px;font-size:.8rem}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.04;margin:12px auto;max-width:850px}
+.hero p{color:var(--muted);font-size:1.12rem}
+.btn,button{border:0;border-radius:12px;background:var(--purple);color:white;padding:12px 17px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
+.btn{display:inline-block;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:var(--panel2);border:1px solid var(--line)}
+.games-section{padding:24px 0 42px}
+.games-section h2{font-size:2rem;margin-bottom:5px}
+.muted{color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.game-card{background:linear-gradient(150deg,var(--panel),#11172e);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 10px 24px #0002}
+.art{height:105px;border-radius:14px;display:grid;place-items:center;font-size:3.2rem;margin-bottom:12px}
+.art:nth-child(1){background:linear-gradient(135deg,#4f46e5,#a21caf)}
+.game-card h3{margin:5px 0;font-size:1.15rem}
+.game-card p{color:var(--muted);min-height:48px;margin:5px 0 12px}
+.tag{color:var(--mint);font-size:.84rem;font-weight:800;display:block;margin-bottom:10px}
+.game-card button{width:100%}
+#zone-jeu{scroll-margin-top:82px;margin:10px 0 55px}
+.play-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,28px);min-height:230px}
+.play-panel h2{margin:0 0 8px}
+.status{color:var(--mint);font-weight:850;min-height:28px}
+.center{text-align:center}
+.big{font-size:clamp(2rem,8vw,4rem);font-weight:950}
+.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+input{background:#0d1430;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font:inherit;max-width:100%}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(48px,82px));gap:8px;justify-content:center;margin:18px auto}
+.memory button{height:68px;font-size:1.65rem;background:var(--panel2);padding:4px}
+.memory .matched{background:#126b59}
+.board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:8px;justify-content:center;margin:18px auto}
+.board button{height:85px;font-size:2.2rem;background:var(--panel2)}
+.arena{max-width:440px;margin:16px auto;background:#0d1430;border:1px solid var(--line);border-radius:14px;padding:12px}
+#snakeCanvas{width:100%;max-width:360px;display:block;margin:auto;background:#080d1c;border-radius:8px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);gap:5px;justify-content:center;margin-top:10px}
+.dpad button{padding:9px}
+.catch-area{height:230px;position:relative;overflow:hidden;background:#0d1430;border:1px solid var(--line);border-radius:14px;margin:14px 0;touch-action:manipulation}
+.catch-target{position:absolute;border-radius:50%;padding:0;width:48px;height:48px;background:var(--gold);color:#17203d;font-size:1.3rem}
+.notice{padding:24px;margin:0 0 45px;border:1px solid var(--line);border-radius:18px;background:#ffffff08}
+footer{text-align:center;color:var(--muted);border-top:1px solid #ffffff1b;padding:25px 16px}
+@media(max-width:760px){header{display:block}nav{margin-top:8px;gap:13px}.games{grid-template-columns:1fr}.game-card{display:grid;grid-template-columns:90px 1fr;gap:0 13px;align-items:center}.art{grid-row:span 4;height:90px;margin:0;font-size:2.7rem}.game-card h3,.game-card p,.game-card .tag,.game-card button{grid-column:2}.game-card p{min-height:0}.game-card button{margin-top:4px}}
+</style>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="index.html">🎮 Arcade Kreyol</a>
-    <nav><a href="#jeux">Jeux</a><a href="about.html">À propos</a><a href="contact.html">Contact</a></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">TON ESPACE GAMING</p>
-      <h1>Joue. Découvre. Recommence.</h1>
-      <p>Des jeux accessibles depuis ton téléphone ou ton ordinateur.</p>
-      <a class="button" href="#jeux">Découvrir les jeux</a>
-    </section>
-    <section id="jeux" class="section">
-      <h2>Nos jeux</h2>
-      <p class="muted">Les cartes ci-dessous sont des exemples. Remplace-les par des jeux que tu as créés ou que tu as le droit de publier.</p>
-      <div class="games">
-        <article class="game-card">
-          <div class="game-art art-one">🧩</div>
-          <h3>Défi Puzzle</h3>
-          <p>Un jeu de réflexion à ajouter ici.</p>
-          <span class="tag">Bientôt disponible</span>
-        </article>
-        <article class="game-card">
-          <div class="game-art art-two">🚀</div>
-          <h3>Mission Espace</h3>
-          <p>Un jeu d'arcade à ajouter ici.</p>
-          <span class="tag">Bientôt disponible</span>
-        </article>
-        <article class="game-card">
-          <div class="game-art art-three">🏃</div>
-          <h3>Course Express</h3>
-          <p>Un jeu d'action à ajouter ici.</p>
-          <span class="tag">Bientôt disponible</span>
-        </article>
-      </div>
-    </section>
-    <section class="notice">
-      <h2>Un site en construction</h2>
-      <p>Nous préparons une sélection de jeux. Reviens bientôt pour découvrir les nouveautés.</p>
-    </section>
-  </main>
-  <footer>
-    <p>© 2026 Arcade Kreyol. Tous droits réservés.</p>
-    <p><a href="privacy.html">Confidentialité</a> · <a href="contact.html">Contact</a></p>
-  </footer>
+<header><a class="brand" href="#">🎮 Arcade Kreyol</a><nav><a href="#jeux">Jeux</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">TON ESPACE GAMING</p><h1>Joue. Découvre. Recommence.</h1><p>10 mini-jeux gratuits, directement dans ton navigateur, sur téléphone ou ordinateur.</p><a class="btn" href="#jeux">Découvrir les jeux</a></section>
+<section id="jeux" class="games-section"><h2>Nos 10 jeux</h2><p class="muted">Choisis un jeu et amuse-toi. Aucun téléchargement n'est nécessaire.</p><div class="games" id="game-list"></div></section>
+<section id="zone-jeu" aria-live="polite"><div class="play-panel" id="play-panel"><h2>🎮 Espace de jeu</h2><p class="muted">Choisis un jeu ci-dessus pour commencer.</p></div></section>
+<section class="notice" id="apropos"><h2>Bienvenue sur Arcade Kreyol</h2><p>Une plateforme de mini-jeux gratuits, conçue pour les téléphones et les ordinateurs. Amuse-toi et bats tes propres records !</p></section>
+</main>
+<footer id="contact">© 2026 Arcade Kreyol. Tous droits réservés. · Jeux gratuits</footer>
+<script>
+const games=[
+ ['memory','🧠','Memory Challenge','Retrouve les 8 paires de symboles.'],
+ ['reflex','⚡','Réflexe Express','Teste ta vitesse de réaction.'],
+ ['number','🔢','Nombre Mystère','Trouve le nombre secret entre 1 et 100.'],
+ ['xo','⭕','Morpion','Affronte l’ordinateur au morpion.'],
+ ['rps','✊','Pierre-Feuille-Ciseaux','Joue contre l’ordinateur.'],
+ ['tap','👆','Tap Challenge','Fais le plus de clics en 15 secondes.'],
+ ['snake','🐍','Snake Kreyol','Mange les pommes sans toucher les murs.'],
+ ['math','➗','Défi Calcul','Résous le maximum de calculs.'],
+ ['word','🔤','Mot Mélangé','Retrouve le mot caché.'],
+ ['catch','⭐','Attrape les étoiles','Attrape les étoiles avant la fin du temps.']
+];
+const list=document.getElementById('game-list'),panel=document.getElementById('play-panel');
+games.forEach(g=>{const c=document.createElement('article');c.className='game-card';c.innerHTML=`<div class="art">${g[1]}</div><h3>${g[2]}</h3><p>${g[3]}</p><span class="tag">Jouable maintenant</span><button onclick="startGame('${g[0]}')">Jouer maintenant</button>`;list.appendChild(c)});
+let timers=[],snakeLoop=null,catchLoop=null;
+function clearGames(){timers.forEach(clearTimeout);timers=[];if(snakeLoop)clearInterval(snakeLoop);if(catchLoop)clearInterval(catchLoop);snakeLoop=catchLoop=null}
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
+function startGame(id){clearGames();({memory,reflex,number,xo,rps,tap,snake,math,word,catch:catchStars}[id])();document.getElementById('zone-jeu').scrollIntoView({behavior:'smooth',block:'start'})}
+function shell(title,desc,body){panel.innerHTML=`<h2>${title}</h2><p class="muted">${desc}</p>${body}`}
+function memory(){
+ const symbols=['🍉','🚀','🐼','⭐','🎲','🍀','🎈','🦁'],deck=[...symbols,...symbols].sort(()=>Math.random()-.5);let opened=[],matched=[],moves=0,lock=false;
+ shell('🧠 Memory Challenge','Retourne deux cartes et trouve les 8 paires.','<p class="status" id="mstat">Coups : 0 · Paires : 0/8</p><div class="memory" id="memgrid"></div><div class="center"><button class="secondary" onclick="memory()">Recommencer</button></div>');
+ const grid=document.getElementById('memgrid');
+ deck.forEach((s,i)=>{let b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Carte cachée');b.onclick=()=>{if(lock||matched.includes(i)||opened.includes(i))return;b.textContent=s;opened.push(i);if(opened.length===2){moves++;lock=true;let [a,z]=opened;if(deck[a]===deck[z]){matched.push(a,z);opened=[];lock=false;update()}else later(()=>{[a,z].forEach(k=>grid.children[k].textContent='?');opened=[];lock=false},700);update()}};grid.appendChild(b)});
+ function update(){document.getElementById('mstat').textContent=matched.length===16?`Bravo ! Terminé en ${moves} coups 🎉`:`Coups : ${moves} · Paires : ${matched.length/2}/8`;matched.forEach(i=>grid.children[i].classList.add('matched'))}
+}
+function reflex(){
+ shell('⚡ Réflexe Express','Appuie sur démarrer, attends le vert, puis clique le plus vite possible.','<div class="center"><p class="status" id="rstat">Prêt ?</p><button id="rbtn" class="big">Démarrer</button><p id="rhelp" class="muted"></p></div>');
+ let btn=document.getElementById('rbtn'),ready=false,start=0;
+ btn.onclick=()=>{if(!ready&&btn.textContent==='Démarrer'){btn.disabled=true;btn.textContent='Patiente…';let delay=1200+Math.random()*3000;later(()=>{ready=true;start=performance.now();btn.disabled=false;btn.textContent='CLIQUE !';btn.style.background='#16a085';document.getElementById('rstat').textContent='MAINTENANT !'},delay)}else if(ready){let ms=Math.round(performance.now()-start);ready=false;btn.disabled=true;btn.textContent=ms+' ms';document.getElementById('rstat').textContent='Ton temps : '+ms+' millisecondes';document.getElementById('rhelp').textContent='Recharge le jeu pour recommencer.'}};
+}
+function number(){
+ let secret=Math.floor(Math.random()*100)+1,tries=0,done=false;
+ shell('🔢 Nombre Mystère','J’ai choisi un nombre entre 1 et 100. À toi de le trouver !','<div class="center"><input id="guess" type="number" min="1" max="100" placeholder="Ton nombre"><button id="gbtn">Valider</button><p class="status" id="gstat">Entre un nombre pour commencer.</p><p id="gcount" class="muted">Essais : 0</p><button class="secondary" onclick="number()">Nouvelle partie</button></div>');
+ const input=document.getElementById('guess');function check(){if(done)return;let n=Number(input.value);if(!Number.isInteger(n)||n<1||n>100){document.getElementById('gstat').textContent='Entre un entier entre 1 et 100.';return}tries++;document.getElementById('gcount').textContent='Essais : '+tries;if(n===secret){done=true;document.getElementById('gstat').textContent='Bravo ! Tu as trouvé en '+tries+' essai(s) 🎉'}else document.getElementById('gstat').textContent=n<secret?'C’est plus grand ! ⬆️':'C’est plus petit ! ⬇️';input.value='';input.focus()}
+ document.getElementById('gbtn').onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};
+}
+function xo(){
+ let board=Array(9).fill(''),ended=false;
+ shell('⭕ Morpion','Tu joues avec X. L’ordinateur joue avec O.','<div class="status center" id="xstat">À toi de jouer !</div><div class="board" id="xboard"></div><div class="center"><button class="secondary" onclick="xo()">Recommencer</button></div>');
+ const el=document.getElementById('xboard'),wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function draw(){el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.disabled=!!v||ended;b.onclick=()=>move(i);el.appendChild(b)})}
+ function winner(){for(let w of wins)if(board[w[0]]&&board[w[0]]===board[w[1]]&&board[w[1]]===board[w[2]])return board[w[0]];return board.every(Boolean)?'draw':null}
+ function finish(){let w=winner();if(w){ended=true;document.getElementById('xstat').textContent=w==='draw'?'Match nul !':w==='X'?'Tu as gagné ! 🎉':'L’ordinateur a gagné.'}draw()}
+ function move(i){if(ended||board[i])return;board[i]='X';if(winner()){finish();return}let free=board.map((v,k)=>v?null:k).filter(v=>v!==null);if(free.length){let choice=free[Math.floor(Math.random()*free.length)];board[choice]='O'}finish()}
+ draw();
+}
+function rps(){
+ shell('✊ Pierre-Feuille-Ciseaux','Choisis ton geste pour jouer contre l’ordinateur.','<div class="controls"><button onclick="playRps(0)">✊ Pierre</button><button onclick="playRps(1)">✋ Feuille</button><button onclick="playRps(2)">✌️ Ciseaux</button></div><p class="status center" id="pstat">À toi de jouer !</p><p class="center" id="pscore">Score : 0 - 0</p>');
+ let score=[0,0],names=['Pierre','Feuille','Ciseaux'];window.playRps=n=>{let c=Math.floor(Math.random()*3),msg=n===c?'Égalité !':(n-c+3)%3===1?'Tu gagnes ! 🎉':'L’ordinateur gagne.';if(n!==c)score[msg.startsWith('Tu')?0:1]++;document.getElementById('pstat').textContent=`Toi : ${names[n]} · Ordinateur : ${names[c]} — ${msg}`;document.getElementById('pscore').textContent=`Score : ${score[0]} - ${score[1]}`};
+}
+function tap(){
+ let count=0,active=false,left=15;
+ shell('👆 Tap Challenge','Clique le plus de fois possible en 15 secondes.','<div class="center"><div class="big" id="tcount">0</div><p class="status" id="tstat">Appuie sur démarrer !</p><button id="tstart">Démarrer</button><button id="tarea" class="big" disabled>TOUCHE !</button></div>');
+ const start=document.getElementById('tstart'),area=document.getElementById('tarea');start.onclick=()=>{count=0;left=15;active=true;area.disabled=false;start.disabled=true;document.getElementById('tcount').textContent='0';document.getElementById('tstat').textContent='Temps : 15 s';let iv=setInterval(()=>{left--;document.getElementById('tstat').textContent='Temps : '+left+' s';if(left<=0){clearInterval(iv);active=false;area.disabled=true;start.disabled=false;document.getElementById('tstat').textContent='Terminé ! Ton score : '+count+' clics 🎉'}},1000);timers.push(iv)};area.onclick=()=>{if(active){count++;document.getElementById('tcount').textContent=count}};
+}
+function snake(){
+ shell('🐍 Snake Kreyol','Utilise les flèches ou les boutons pour manger les pommes.','<div class="center"><p class="status" id="sstat">Score : 0</p><div class="arena"><canvas id="snakeCanvas" width="320" height="320"></canvas><div class="dpad"><span></span><button onclick="snakeDir(0,-1)">⬆️</button><span></span><button onclick="snakeDir(-1,0)">⬅️</button><button onclick="snakeDir(0,1)">⬇️</button><button onclick="snakeDir(1,0)">➡️</button></div></div><button class="secondary" onclick="snake()">Recommencer</button></div>');
+ const cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d'),size=16;let body=[{x:9,y:10},{x:8,y:10},{x:7,y:10}],dir={x:1,y:0},food={x:13,y:10},score=0,over=false;
+ window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)dir={x,y}};
+ function draw(){ctx.fillStyle='#080d1c';ctx.fillRect(0,0,320,320);ctx.fillStyle='#50e0c0';body.forEach(p=>ctx.fillRect(p.x*20+1,p.y*20+1,18,18));ctx.fillStyle='#ffd166';ctx.fillRect(food.x*20+2,food.y*20+2,16,16);if(over){ctx.fillStyle='white';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.fillText('PARTIE TERMINÉE',160,160)}}
+ function tick(){if(over)return;let h={x:body[0].x+dir.x,y:body[0].y+dir.y};if(h.x<0||h.y<0||h.x>=16||h.y>=16||body.some(p=>p.x===h.x&&p.y===h.y)){over=true;clearInterval(snakeLoop);document.getElementById('sstat').textContent='Perdu ! Score : '+score;draw();return}body.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById('sstat').textContent='Score : '+score;food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)}}else body.pop();draw()}
+ document.onkeydown=e=>{if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0)};draw();snakeLoop=setInterval(tick,145);
+}
+function math(){
+ let score=0,round=0,answer=0;
+ shell('➗ Défi Calcul','Résous les calculs le plus vite possible.','<div class="center"><div class="big" id="mathq"></div><input id="matha" type="number" placeholder="Réponse"><button id="mathbtn">Valider</button><p class="status" id="mathstat">Score : 0 · Question : 0</p><button class="secondary" onclick="math()">Recommencer</button></div>');
+ const input=document.getElementById('matha');function next(){round++;let a=1+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*12),op=Math.floor(Math.random()*3);answer=op===0?a+b:op===1?a-b:a*b;document.getElementById('mathq').textContent=`${a} ${['+','−','×'][op]} ${b} = ?`;input.value='';input.focus();document.getElementById('mathstat').textContent=`Score : ${score} · Question : ${round}`}
+ function check(){if(input.value==='')return;if(Number(input.value)===answer){score++;document.getElementById('mathstat').textContent='Bonne réponse ! Score : '+score}else document.getElementById('mathstat').textContent='Pas tout à fait ! La bonne réponse était '+answer+'. Score : '+score;later(next,850)}
+ document.getElementById('mathbtn').onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};next();
+}
+function word(){
+ const words=['BANANE','SOLEIL','ORANGE','JARDIN','CAMION','PLANETE','GUITARE','PAPAYE','ECUREUIL','CHOCOLAT'];let current='',score=0,round=0;
+ shell('🔤 Mot Mélangé','Remets les lettres dans le bon ordre.','<div class="center"><div class="big" id="scramble"></div><input id="wordin" placeholder="Écris le mot"><button id="wordbtn">Vérifier</button><p class="status" id="wordstat">Score : 0</p><button class="secondary" onclick="word()">Recommencer</button></div>');
+ const input=document.getElementById('wordin');function next(){current=words[Math.floor(Math.random()*words.length)];let mix=current.split('').sort(()=>Math.random()-.5).join('');if(mix===current)mix=current.slice(1)+current[0];document.getElementById('scramble').textContent=mix.split('').join(' ');input.value='';input.focus();round++}
+ function check(){if(input.value.trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===current){score++;document.getElementById('wordstat').textContent='Bravo ! Score : '+score;later(next,650)}else document.getElementById('wordstat').textContent='Essaie encore ! Score : '+score}
+ document.getElementById('wordbtn').onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};next();
+}
+function catchStars(){
+ let score=0,left=20,active=true;
+ shell('⭐ Attrape les étoiles','Tape sur les étoiles qui apparaissent dans la zone. Tu as 20 secondes.','<div class="center"><p class="status" id="cstat">Score : 0 · Temps : 20 s</p><div class="catch-area" id="catcharea"></div><button class="secondary" onclick="catchStars()">Recommencer</button></div>');
+ const area=document.getElementById('catcharea');function spawn(){if(!active)return;let b=document.createElement('button');b.className='catch-target';b.textContent='⭐';b.style.left=Math.random()*Math.max(0,area.clientWidth-50)+'px';b.style.top=Math.random()*Math.max(0,area.clientHeight-50)+'px';b.onclick=()=>{if(active){score++;b.remove();document.getElementById('cstat').textContent=`Score : ${score} · Temps : ${left} s`}};area.appendChild(b);later(()=>b.remove(),950)}
+ spawn();catchLoop=setInterval(spawn,700);let iv=setInterval(()=>{left--;document.getElementById('cstat').textContent=`Score : ${score} · Temps : ${left} s`;if(left<=0){active=false;clearInterval(iv);clearInterval(catchLoop);document.getElementById('cstat').textContent=`Terminé ! Score final : ${score} ⭐`}},1000);timers.push(iv);
+}
+</script>
 </body>
 </html>
